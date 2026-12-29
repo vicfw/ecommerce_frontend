@@ -18,7 +18,7 @@ const CategoriesMenu = () => {
       type="button"
       variant="outline"
       className="hidden md:flex items-center gap-2 shrink-0"
-      onClick={handleOpenSidebar}
+      onClick={() => handleOpenSidebar()}
     >
       <Menu size={18} className="text-main" />
       <UI_Typography className="text-main med12">دسته‌بندی</UI_Typography>

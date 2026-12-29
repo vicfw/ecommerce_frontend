@@ -13,7 +13,10 @@ const HamburgerMenu = () => {
   );
 
   return (
-    <div className="md:hidden cursor-pointer" onClick={handleOpenSidebar}>
+    <div
+      className="md:hidden cursor-pointer"
+      onClick={() => handleOpenSidebar()}
+    >
       <AlignJustify className="text-main md:w-7 md:h-7 h-7 w-7 mt-[2px]" />
     </div>
   );

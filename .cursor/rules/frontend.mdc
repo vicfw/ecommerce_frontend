@@ -1,0 +1,15 @@
+---
+description: Storefront conventions for ecommerce_frontend
+alwaysApply: true
+---
+
+# Storefront rules
+
+- This is a Next.js 14 App Router storefront using React and TypeScript. Follow existing route, server/client component, and data-fetching patterns in `app/`, `components/`, `containers/`, and `services/`.
+- Reuse primitives from `components/ui/` and existing typography/design tokens. Do not create a parallel component kit or hardcode colors; use the project theme tokens and established Tailwind patterns.
+- Keep the Persian, right-to-left experience and existing responsive behavior intact. Check mobile layouts when changing shopper-facing pages.
+- Give interactive controls semantic accessible names or stable, flow-scoped `data-testid` values. Inputs need associated labels; dialogs need titles.
+- Keep API calls in the existing service layer and preserve established authentication, error, and cache behavior. Do not treat client-side validation as a replacement for backend validation.
+- Add or update focused Jest tests for changed behavior. For user-visible behavior changes, update the matching scenario in `../ecommerce_e2e` and its README in the same session, following that project's rules.
+- Do not edit `.env` or put credentials in source. Update `.env.example` when configuration variables change.
+- Use the package manager and scripts already defined by `package.json`; avoid unrelated dependency or lockfile changes.

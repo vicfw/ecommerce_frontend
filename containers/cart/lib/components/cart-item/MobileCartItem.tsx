@@ -24,17 +24,15 @@ export const MobileCartItem = ({ cartItem }: Props) => {
         <div className="flex gap-3">
           <Link
             href={
-              cartItem.colorImage && cartItem.colorImage.id
-                ? `/products/${cartItem.product.slug}?ci=${cartItem.colorImage.id}`
+              cartItem.variantId ?? cartItem.variant?.id
+                ? `/products/${cartItem.product.slug}?v=${cartItem.variantId ?? cartItem.variant?.id}`
                 : `/products/${cartItem.product.slug}`
             }
             className="flex-shrink-0"
           >
             <Image
               src={
-                cartItem.colorImage && cartItem.colorImage.images
-                  ? cartItem.colorImage.images[0]
-                  : cartItem.product.images[0]
+                cartItem.variant?.images?.[0] || cartItem.product.images?.[0] || ""
               }
               alt={cartItem.id.toString()}
               width={88}
@@ -47,6 +45,9 @@ export const MobileCartItem = ({ cartItem }: Props) => {
               <span className="reg10 text-gray-600">
                 {cartItem.product.prName}
               </span>
+              {cartItem.variant && !cartItem.variant.isDefault && (
+                <span className="reg10 text-gray-600">{cartItem.variant.title}</span>
+              )}
             </div>
             <h3 className="line-clamp-2 text-black">
               <span className="reg12">{cartItem.product.prName}</span>
@@ -66,7 +67,7 @@ export const MobileCartItem = ({ cartItem }: Props) => {
                     on.handleIncrementOrDecrementCartItem(
                       cartItem.productId,
                       true,
-                      cartItem.colorImage?.id
+                      cartItem.variantId ?? cartItem.variant?.id
                     )
                   }
                 />
@@ -96,7 +97,7 @@ export const MobileCartItem = ({ cartItem }: Props) => {
                       on.handleIncrementOrDecrementCartItem(
                         cartItem.productId,
                         false,
-                        cartItem.colorImage?.id
+                        cartItem.variantId ?? cartItem.variant?.id
                       )
                     }
                   />

@@ -8,7 +8,6 @@ import {
 export const EMPTY_PRODUCT_FILTERS: ProductFiltersResponse = {
   brands: [],
   badges: [],
-  colors: [],
   categories: [],
   priceRange: { minPrice: 0, maxPrice: 0 },
 };
@@ -25,7 +24,6 @@ export function parsePlpSearchParams(
     brand: get("brand"),
     minPrice: get("minPrice"),
     maxPrice: get("maxPrice"),
-    color: get("color"),
     badge: get("badge"),
     sort: get("sort"),
     q: get("q"),
@@ -41,7 +39,6 @@ export function toGetProductsParams(
     brand: filters.brand,
     minPrice: filters.minPrice,
     maxPrice: filters.maxPrice,
-    color: filters.color,
     badgeId: filters.badge,
     sort: filters.sort,
     search: filters.q,

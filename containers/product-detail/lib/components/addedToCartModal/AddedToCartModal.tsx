@@ -39,9 +39,9 @@ const AddedToCartContent = ({
 
       <div className="flex flex-1 items-center justify-center gap-4 p-4">
         <div className="relative h-24 w-24 flex-shrink-0 overflow-hidden rounded-lg bg-muted">
-          {(data.colorImage?.images[0] ?? data.product.images[0]) && (
+          {(data.variant?.images?.[0] || data.product.images?.[0]) && (
             <Image
-              src={data.colorImage?.images[0] ?? data.product.images[0]}
+              src={data.variant?.images?.[0] || data.product.images?.[0] || ""}
               alt={data.product.name}
               fill
               className="object-cover"
@@ -50,9 +50,9 @@ const AddedToCartContent = ({
         </div>
         <div className="flex flex-col gap-1">
           <h4 className="text-sm font-medium">{data.product.name}</h4>
-          {data.colorImage && (
+          {data.variant && !data.variant.isDefault && (
             <p className="text-xs text-muted-foreground">
-              رنگ: {data.colorImage.name}
+              {data.variant.title}
             </p>
           )}
           <div className="flex items-center gap-2">

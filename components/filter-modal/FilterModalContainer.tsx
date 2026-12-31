@@ -73,14 +73,6 @@ export const FilterModalContainer: React.FC<FilterModalContainerProps> = ({
       });
     }
 
-    if (draftFilters.color) {
-      badges.push({
-        key: "color",
-        label: draftFilters.color,
-        onRemove: () => updateDraft({ color: undefined }),
-      });
-    }
-
     if (draftFilters.badge) {
       const badge = filterOptions.badges.find(
         (item) => String(item.id) === draftFilters.badge
@@ -127,7 +119,6 @@ export const FilterModalContainer: React.FC<FilterModalContainerProps> = ({
         "brand",
         "minPrice",
         "maxPrice",
-        "color",
         "badge",
         "category",
         "sort",
@@ -232,7 +223,6 @@ export const FilterModalContainer: React.FC<FilterModalContainerProps> = ({
           />
         )}
         <FilterItem title="برند" onClick={() => navigateToView("brand")} />
-        <FilterItem title="رنگ" onClick={() => navigateToView("color")} />
         <FilterItem title="برچسب" onClick={() => navigateToView("badge")} />
       </div>
       <div className="sticky bottom-0 p-4 border-t flex gap-3 bg-background">
@@ -307,24 +297,6 @@ export const FilterModalContainer: React.FC<FilterModalContainerProps> = ({
     </FilterSection>
   );
 
-  const renderColorView = () => (
-    <FilterSection title="رنگ" onBack={goBack}>
-      {renderOptionList(
-        filterOptions.colors.map((color) => ({
-          id: color.name,
-          label: color.name,
-          selected: draftFilters.color === color.name,
-        })),
-        (name) => {
-          updateDraft({
-            color: draftFilters.color === name ? undefined : name,
-          });
-          goBack();
-        }
-      )}
-    </FilterSection>
-  );
-
   const renderBadgeView = () => (
     <FilterSection title="برچسب" onBack={goBack}>
       {renderOptionList(
@@ -351,8 +323,6 @@ export const FilterModalContainer: React.FC<FilterModalContainerProps> = ({
         return renderCategoryView();
       case "brand":
         return renderBrandView();
-      case "color":
-        return renderColorView();
       case "badge":
         return renderBadgeView();
       default:

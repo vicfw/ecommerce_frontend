@@ -16,7 +16,7 @@ export const ProductCard = ({
   price,
   discount,
   slug,
-  colorImages,
+  variants,
 }: ProductCardProps) => {
   return (
     <article className="flex flex-col border bg-card md:py-3 md:px-4 py-1 px-2 rounded-md h-fit">
@@ -63,9 +63,9 @@ export const ProductCard = ({
             ) : (
               <div className="h-[26.03px]"></div>
             )}
-            {colorImages?.length ? (
+            {(variants?.length ?? 0) > 1 ? (
               <UI_Typography className="text-muted-foreground reg12 md:reg14">
-                {colorImages.length} رنگ
+                {variants!.length} مدل
               </UI_Typography>
             ) : null}
           </div>

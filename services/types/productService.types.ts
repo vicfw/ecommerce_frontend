@@ -14,7 +14,6 @@ export type GetProductsParams = {
   brandId?: number;
   minPrice?: number | string;
   maxPrice?: number | string;
-  color?: string;
   badgeId?: number | string;
   sort?: ProductSort | string;
   ids?: number[];
@@ -23,7 +22,6 @@ export type GetProductsParams = {
 export type ProductFiltersResponse = {
   brands: Brand[];
   badges: Pick<Badge, "id" | "title" | "icon">[];
-  colors: { name: string; colorImage: string }[];
   categories: Pick<
     Category,
     "id" | "name" | "slug" | "level" | "parentId"
@@ -44,7 +42,6 @@ export type PlpSearchParams = {
   brand?: string;
   minPrice?: string;
   maxPrice?: string;
-  color?: string;
   badge?: string;
   sort?: string;
   q?: string;

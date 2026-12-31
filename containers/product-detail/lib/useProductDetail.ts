@@ -6,7 +6,7 @@ import {
   CreateCartBody,
 } from "@/services/types/cartService.types";
 import { useGlobalStore } from "@/store/globalStore";
-import { CartItemType, ColorImage, Product } from "@/types/globalTypes";
+import { CartItemType, Product, ProductVariant } from "@/types/globalTypes";
 import {
   useMutation,
   useQueryClient,
@@ -24,16 +24,17 @@ export const useProductDetail = (product: Product) => {
   const isLoggedIn = Boolean(getClientSideCookie("jwt"));
   const searchParams = useSearchParams();
   const router = useRouter();
-  const [productImages, setProductImages] = useState<string[]>(() => {
-    const colorImageId = searchParams.get("ci");
-    if (colorImageId && product.colorImages) {
-      const selectedColorImage = product.colorImages.find(
-        (ci) => ci.id === parseInt(colorImageId)
-      );
-      return selectedColorImage?.images || product.images || [];
+  const activeVariants = (product.variants ?? []).filter((variant) => variant.isActive);
+  const initialVariant = (() => {
+    const paramId = Number(searchParams.get("v"));
+    if (paramId) {
+      const found = activeVariants.find((variant) => variant.id === paramId);
+      if (found) return found;
     }
-    return product.images || [];
-  });
+    return activeVariants.find((variant) => variant.isDefault) ?? activeVariants[0] ?? null;
+  })();
+  const [selectedVariant, setSelectedVariant] = useState<ProductVariant | null>(initialVariant);
+  const productImages = selectedVariant?.images?.length ? selectedVariant.images : product.images || [];
 
   const queryClient = useQueryClient();
 
@@ -84,9 +85,11 @@ export const useProductDetail = (product: Product) => {
   // util functions
   const findCart = (
     cartItems: CartItemType[],
-    productId: number
+    productId: number,
+    variantId?: number | null
   ): CartItemType | undefined => {
-    return cartItems.find((cartItem) => cartItem.product.id === productId);
+    return cartItems.find((cartItem) => cartItem.product.id === productId &&
+      (variantId == null || cartItem.variantId === variantId));
   };
 
   const sumCartItemQuantity = (cartItems: CartItemType[]): number => {
@@ -96,18 +99,17 @@ export const useProductDetail = (product: Product) => {
   // http handlers
   const handleAddToCart = async (productId: number) => {
     try {
-      const colorImageId = searchParams.get("ci");
       const { data } = await addToCart({
         increment: true,
         productId,
         deliveryCostId: deliveryCostData.id,
-        colorImageId: colorImageId ? parseInt(colorImageId) : undefined,
+        variantId: selectedVariant?.id,
       });
       // invalidate cart
       queryClient.invalidateQueries({ queryKey: ["get-cart"] });
 
       const cartItems = data.data.cartItems;
-      const cart = findCart(cartItems, productId);
+      const cart = findCart(cartItems, productId, selectedVariant?.id);
       const cartLength = sumCartItemQuantity(cartItems);
 
       // store
@@ -118,13 +120,12 @@ export const useProductDetail = (product: Product) => {
 
   const handleAddToAnonCart = async (productId: number) => {
     const anonCartId = getClientSideCookie("anonCartId");
-    const colorImageId = searchParams.get("ci");
 
     const { data } = await addToAnonCart({
       increment: true,
       productId,
       deliveryCostId: deliveryCostData.id,
-      colorImageId: colorImageId ? parseInt(colorImageId) : undefined,
+      variantId: selectedVariant?.id,
     });
 
     queryClient.invalidateQueries({ queryKey: ["get-anon-cart"] });
@@ -133,7 +134,7 @@ export const useProductDetail = (product: Product) => {
     if (!anonCartId) {
       setClientSideCookie("anonCartId", data.data.id);
     }
-    const cart = findCart(cartItems, productId);
+    const cart = findCart(cartItems, productId, selectedVariant?.id);
     const cartLength = sumCartItemQuantity(cartItems);
 
     handleUpdateCartLength(cartLength);
@@ -148,22 +149,11 @@ export const useProductDetail = (product: Product) => {
     }
   };
 
-  const handleClickOnColorImage = (
-    colorImages: string[],
-    colorImageId: number
-  ) => {
-    if (colorImageId === 0) {
-      setProductImages(product.images);
-      const params = new URLSearchParams(searchParams.toString());
-      params.delete("ci");
-      router.push(`?${params.toString()}`);
-      return;
-    }
-
-    setProductImages(colorImages);
+  const handleSelectVariant = (variant: ProductVariant) => {
+    setSelectedVariant(variant);
     const params = new URLSearchParams(searchParams.toString());
-    params.set("ci", colorImageId.toString());
-    router.push(`?${params.toString()}`);
+    params.set("v", String(variant.id));
+    router.replace(`?${params.toString()}`, { scroll: false });
   };
 
   useEffect(() => {
@@ -177,7 +167,7 @@ export const useProductDetail = (product: Product) => {
   };
 
   return {
-    on: { handleClickOnAddToCartButton, handleClickOnColorImage, routerBack },
-    get: { addToAnonCartIsPending, addToCartIsPending, productImages },
+    on: { handleClickOnAddToCartButton, handleSelectVariant, routerBack },
+    get: { addToAnonCartIsPending, addToCartIsPending, productImages, selectedVariant },
   };
 };

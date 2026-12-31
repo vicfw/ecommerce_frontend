@@ -24,8 +24,9 @@ export type Product = {
   prName: string;
   enName: string;
   slug: string;
-  colorImages?: ColorImage[];
-  defaultColorImage: string;
+  variants?: ProductVariant[];
+  categories?: Array<Pick<Category, "id" | "name" | "slug" | "level"> & { isPrimary?: boolean }>;
+  isActive?: boolean;
 };
 
 export type Badge = {
@@ -63,7 +64,8 @@ export type CartItemType = {
   cartId: number;
   product: Product;
   itemPrice: number;
-  colorImage: ColorImage | null;
+  variantId?: number | null;
+  variant?: ProductVariant | null;
 };
 
 export type Address = {
@@ -101,6 +103,7 @@ export type OrderItem = {
   quantity: number;
   itemPrice: number;
   productId: number;
+  variantId?: number | null;
 };
 
 export enum OrderStatus {
@@ -141,11 +144,22 @@ export type Brand = {
   slug: string;
 };
 
-export type ColorImage = {
+export type ProductVariant = {
   id: number;
-  images: string[];
-  colorImage: string;
-  name: string;
+  title: string;
+  sku: string | null;
+  barcode: string | null;
+  options: Record<string, string>;
+  price: number;
+  sellingPrice: number;
+  discountPercent: number;
+  stock: number;
+  reservedQuantity: number;
+  isUnlimitedStock: boolean;
+  weight: number;
+  images: string[] | null;
+  isDefault: boolean;
+  isActive: boolean;
 };
 
 export type Comment = {

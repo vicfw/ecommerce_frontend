@@ -52,13 +52,16 @@ export const CartItem = (props: TCartItem) => {
             <Image
               width={120}
               height={120}
-              src={cartItem.product.images[0]}
+              src={cartItem.variant?.images?.[0] || cartItem.product.images?.[0] || ""}
               alt={cartItem.product.prName}
             />
             <div className="flex flex-col gap-2">
               <UI_Typography className="text-neutral-800">
                 {cartItem.product.prName}
               </UI_Typography>
+              {cartItem.variant && !cartItem.variant.isDefault && (
+                <UI_Typography className="text-neutral-500 reg12">{cartItem.variant.title}</UI_Typography>
+              )}
               <WarrantyText />
             </div>
           </div>
@@ -71,7 +74,7 @@ export const CartItem = (props: TCartItem) => {
                   "opacity-[0.5]"
               )}
               onClick={() =>
-                on.handleIncrementOrDecrementCartItem(cartItem.productId, true)
+                on.handleIncrementOrDecrementCartItem(cartItem.productId, true, cartItem.variantId ?? cartItem.variant?.id)
               }
             />
 
@@ -99,7 +102,8 @@ export const CartItem = (props: TCartItem) => {
                 onClick={() =>
                   on.handleIncrementOrDecrementCartItem(
                     cartItem.productId,
-                    false
+                    false,
+                    cartItem.variantId ?? cartItem.variant?.id
                   )
                 }
               />

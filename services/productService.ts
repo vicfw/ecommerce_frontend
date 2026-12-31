@@ -41,7 +41,6 @@ export class ProductService {
     if (params?.maxPrice != null && params.maxPrice !== "") {
       searchParams.set("maxPrice", String(params.maxPrice));
     }
-    if (params?.color) searchParams.set("color", params.color);
     if (params?.badgeId != null && params.badgeId !== "") {
       searchParams.set("badgeId", String(params.badgeId));
     }

@@ -264,7 +264,7 @@ const OrderDetail = () => {
                 {get.orderDetailData?.orderItem.map((orderItem) => (
                   <div
                     className="flex items-center gap-3 md:gap-5"
-                    key={orderItem.product.id}
+                    key={orderItem.id}
                   >
                     <Image
                       src={orderItem.product.images[0]}

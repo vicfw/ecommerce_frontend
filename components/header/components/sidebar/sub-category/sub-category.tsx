@@ -45,6 +45,46 @@ const SubCategory = ({
   const isExpanded = (categoryId: number) =>
     expandedCategories.includes(categoryId);
 
+  const renderNodes = (nodes: CategoryWithChildren[], depth = 0) => (
+    <div className={depth === 0 ? "flex flex-col gap-2" : "mt-2 mr-4 space-y-2"}>
+      {nodes.map((category) => {
+        const hasChildren = (category.children?.length ?? 0) > 0;
+        return (
+          <div key={category.id} className="w-full">
+            <div className="flex items-center justify-between">
+              <Link
+                href={`/category/${category.slug}`}
+                onClick={onNavigate}
+                className="flex-1 hover:text-primary"
+              >
+                <UI_Typography
+                  className={depth === 0 ? "text-neutral-700 med14" : "text-neutral-600 reg14"}
+                >
+                  {category.name}
+                </UI_Typography>
+              </Link>
+              {hasChildren && (
+                <button
+                  type="button"
+                  onClick={() => toggleCategory(category.id)}
+                  className="p-1"
+                  aria-label={`${isExpanded(category.id) ? "بستن" : "باز کردن"} ${category.name}`}
+                >
+                  {!isExpanded(category.id) ? (
+                    <ChevronDown className="text-main" size={18} />
+                  ) : (
+                    <ChevronRight className="text-main" size={18} />
+                  )}
+                </button>
+              )}
+            </div>
+            {hasChildren && isExpanded(category.id) && renderNodes(category.children!, depth + 1)}
+          </div>
+        );
+      })}
+    </div>
+  );
+
   return (
     <>
       <SheetHeader>
@@ -78,53 +118,7 @@ const SubCategory = ({
           </UI_Typography>
         )}
 
-        <div className="flex flex-col gap-2">
-          {children.map((category) => (
-            <div key={category.id} className="w-full">
-              <div className="flex items-center justify-between">
-                <Link
-                  href={`/category/${category.slug}`}
-                  onClick={onNavigate}
-                  className="flex-1 hover:text-primary"
-                >
-                  <UI_Typography className="text-neutral-700 med14">
-                    {category.name}
-                  </UI_Typography>
-                </Link>
-                {(category.children?.length ?? 0) > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => toggleCategory(category.id)}
-                    className="p-1"
-                  >
-                    {!isExpanded(category.id) ? (
-                      <ChevronDown className="text-main" size={20} />
-                    ) : (
-                      <ChevronRight className="text-main" size={20} />
-                    )}
-                  </button>
-                )}
-              </div>
-
-              {isExpanded(category.id) && (
-                <div className="mt-2 mr-4 space-y-2">
-                  {category.children?.map((subcategory) => (
-                    <Link
-                      key={subcategory.id}
-                      href={`/category/${subcategory.slug}`}
-                      onClick={onNavigate}
-                      className="flex items-center justify-between px-2 hover:bg-gray-50 cursor-pointer"
-                    >
-                      <UI_Typography className="text-neutral-600 reg14">
-                        {subcategory.name}
-                      </UI_Typography>
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
+        {renderNodes(children)}
       </div>
     </>
   );

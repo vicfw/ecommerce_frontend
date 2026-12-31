@@ -13,7 +13,6 @@ import { useState } from "react";
 import * as Lib from "./lib";
 import PDPCarousel from "./lib/components/carousel/Carousel";
 import CommentSection from "./lib/components/commentSection/CommentSection";
-import ColorPicker from "./lib/components/color-picker/ColorPicker";
 import PdpPrice from "./lib/components/pdp-price/PdpPrice";
 import { useProductDetail } from "./lib/useProductDetail";
 import AddedToCartModal from "./lib/components/addedToCartModal/AddedToCartModal";
@@ -44,7 +43,7 @@ const ProductTerms = () => (
 
 const ProductDescription = ({ description }: { description: string }) => (
   <div className="bg-neutral-100 mt-5 rounded-sm border px-2 py-2">
-    <UI_Typography className="text-neutral-500">{description}</UI_Typography>
+    <div className="text-neutral-500" dangerouslySetInnerHTML={{ __html: description }} />
   </div>
 );
 
@@ -66,14 +65,38 @@ const ProductDetailContainer = ({ product }: ProductDetailProps) => {
 
   const mainImage =
     get.productImages[safeImageIndex] ||
-    get.productImages[0] ||
-    product.defaultColorImage;
+    get.productImages[0];
 
   const isAddingToCart = get.addToAnonCartIsPending || get.addToCartIsPending;
 
-  const handleColorSelect = (images: string[], id: number) => {
-    setSelectedImageIndex(0);
-    on.handleClickOnColorImage(images, id);
+  const renderVariantPicker = () => {
+    const activeVariants = product.variants?.filter((variant) => variant.isActive) ?? [];
+    if (activeVariants.length <= 1) return null;
+    return (
+      <div className="flex flex-wrap gap-2 my-3">
+        {activeVariants.map((variant) => {
+          const isSelected = get.selectedVariant?.id === variant.id;
+          return (
+            <button
+              key={variant.id}
+              type="button"
+              onClick={() => {
+                setSelectedImageIndex(0);
+                on.handleSelectVariant(variant);
+              }}
+              className={cn(
+                "px-3 py-1.5 rounded-md border text-sm transition",
+                isSelected
+                  ? "border-primary bg-primary/10 text-primary font-medium"
+                  : "border-border hover:border-primary/50"
+              )}
+            >
+              {variant.title}
+            </button>
+          );
+        })}
+      </div>
+    );
   };
 
   return (
@@ -128,7 +151,7 @@ const ProductDetailContainer = ({ product }: ProductDetailProps) => {
               <div className="h-[1px] bg-neutral-200 flex-1" />
             </div>
 
-            <ColorPicker product={product} onColorSelect={handleColorSelect} />
+            {renderVariantPicker()}
             <ShippingStrip />
 
             <div className="bg-neutral-100 rounded-lg p-[8px] max-w-[132px] mt-5">
@@ -220,7 +243,7 @@ const ProductDetailContainer = ({ product }: ProductDetailProps) => {
             <UI_Typography className="med16">{product.prName}</UI_Typography>
           </div>
 
-          <ColorPicker product={product} onColorSelect={handleColorSelect} />
+          {renderVariantPicker()}
           <ShippingStrip />
           <ProductTerms />
           <ProductDescription description={product.description} />

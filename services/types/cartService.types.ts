@@ -4,7 +4,7 @@ export type CreateCartBody = {
   increment: boolean;
   productId: number;
   deliveryCostId: number;
-  colorImageId?: number;
+  variantId?: number;
 };
 
 export type CreateCartResponse = CartType;
@@ -13,7 +13,7 @@ export type CreateAnonCartBody = {
   increment: boolean;
   productId: number;
   deliveryCostId: number;
-  colorImageId?: number;
+  variantId?: number;
 };
 
 export type CreateAnonCartResponse = AnonCartType;

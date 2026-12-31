@@ -117,14 +117,14 @@ export const useCartItem = (
   const handleIncrementOrDecrementCartItem = (
     productId: number,
     increment: boolean,
-    colorImageId?: number | null
+    variantId?: number | null
   ) => {
     if (updateCartLoading || updateAnonCartLoading) return;
     updateOrCreateCartHandler({
       productId: productId,
       increment,
       deliveryCostId: deliveryCostData.id,
-      colorImageId: colorImageId ?? undefined,
+      variantId: variantId ?? undefined,
     });
   };
 

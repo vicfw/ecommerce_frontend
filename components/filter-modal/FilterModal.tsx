@@ -27,6 +27,7 @@ export const FilterModal: React.FC<FilterModalProps> = ({
           <button
             onClick={onClose}
             className="p-2 hover:bg-accent rounded-full"
+            aria-label="بستن فیلترها"
           >
             <X className="h-6 w-6" />
           </button>

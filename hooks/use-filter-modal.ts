@@ -6,7 +6,6 @@ export type FilterView =
   | "price"
   | "category"
   | "brand"
-  | "color"
   | "badge";
 
 type UseFilterModalArgs = {

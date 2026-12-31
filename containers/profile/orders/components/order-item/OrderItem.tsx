@@ -145,7 +145,7 @@ const OrderItem = ({ order }: OrderItemProps) => {
           <div className="flex items-center gap-2 md:gap-4 border-t border-b py-3 md:py-4 px-3">
             {order.orderItem.map((orderItem) => (
               <Image
-                key={orderItem.product.id}
+                key={orderItem.id}
                 src={orderItem.product.images[0]}
                 alt="product"
                 width={48}

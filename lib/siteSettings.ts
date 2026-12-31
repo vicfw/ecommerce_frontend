@@ -51,7 +51,11 @@ function normalizeSettings(settings: SiteSettings): SiteSettings {
  * Soft-fetch site settings so layout never 500s if the API is down.
  */
 export async function getSiteSettingsSafe(): Promise<SiteSettings> {
-  const baseUrl = process.env.NEXT_PUBLIC_SERVER_API_URL?.trim() ?? "";
+  const baseUrl =
+    (
+      process.env.INTERNAL_SERVER_API_URL ??
+      process.env.NEXT_PUBLIC_SERVER_API_URL
+    )?.trim() ?? "";
   const url = `${baseUrl}/site-settings`;
 
   try {

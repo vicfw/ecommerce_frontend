@@ -15,7 +15,10 @@ export async function fetchData<T>(
   page?: number;
   hasMore?: boolean;
 }> {
-  const url = `${process.env.NEXT_PUBLIC_SERVER_API_URL}${endpoint}`;
+  const apiUrl =
+    process.env.INTERNAL_SERVER_API_URL ??
+    process.env.NEXT_PUBLIC_SERVER_API_URL;
+  const url = `${apiUrl}${endpoint}`;
   const revalidate = options.revalidate ?? CATALOG_TTL_SECONDS;
 
   try {
